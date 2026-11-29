@@ -6,7 +6,7 @@ and memogarden-api.
 Import patterns:
 
     # Import submodule (preferred for clarity):
-    from utils import isodatetime, uid, secret, hash_chain, recurrence, time
+    from utils import isodatetime, uid, secret, hash_chain, recurrence, time, scope
     from utils.config import Settings, get_config_path, ResourceProfile
 
     # Then use submodule functions:
@@ -16,13 +16,14 @@ Import patterns:
 """
 
 # Export submodules for import convenience
-from . import config, hash_chain, isodatetime, recurrence, secret, time, uid
+from . import config, hash_chain, isodatetime, recurrence, scope, secret, time, uid
 
 __all__ = [
     "config",
     "hash_chain",
     "isodatetime",
     "recurrence",
+    "scope",
     "secret",
     "time",
     "uid",
