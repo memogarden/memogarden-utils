@@ -21,6 +21,7 @@ Row access is by name: pass the Core connection's ``_conn``
 
 from __future__ import annotations
 
+import json
 import logging
 import sqlite3
 
@@ -61,3 +62,17 @@ def resolve_scope_ref(
             ref, f" ({context})" if context else "",
         )
     return uuid_val
+
+
+def normalized_scope_set(raw) -> frozenset[str]:
+    """Normalize a scopes value (list, JSON-encoded list, or None) to a frozenset
+    of scope UUID strings for order-insensitive within-scope comparisons."""
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except (ValueError, TypeError):
+            return frozenset()
+    if not isinstance(raw, list):
+        return frozenset()
+    return frozenset(s for s in raw if isinstance(s, str))
+
