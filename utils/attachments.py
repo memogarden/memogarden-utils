@@ -24,7 +24,7 @@ def safe_ext(filename: str) -> str:
     cleaned = "".join(c for c in ext if c.isalnum())
     if not cleaned:
         return ""
-    return "." + cleaned[:10]
+    return "." + cleaned[:10].lower()
 
 
 class AttachmentStore:

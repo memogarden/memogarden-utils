@@ -44,3 +44,13 @@ def test_no_extension(tmp_path):
     store = AttachmentStore(tmp_path / "attachments")
     rel, digest = store.write(PDF_BYTES, "README")
     assert rel.split("/")[-1] == digest
+
+
+def test_extension_case_normalized(tmp_path):
+    store = AttachmentStore(tmp_path / "attachments")
+    rel1, d1 = store.write(PDF_BYTES, "STATEMENT.PDF")
+    rel2, d2 = store.write(PDF_BYTES, "statement.pdf")
+    assert rel1 == rel2
+    assert d1 == d2
+    assert rel1.endswith(".pdf")
+    assert len([p for p in store.root.rglob("*") if p.is_file()]) == 1
